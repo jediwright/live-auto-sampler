@@ -56,6 +56,8 @@ All the controls are on the Driver.
    - "files only": no racks.
 7. **Mono Normalized files.** Off by default. Ticked, every Normalized file is mono, the sum of left and right at half level. The Raw files stay stereo.
 
+   ![The Driver, filled in for one MC-505 kit](images/01-driver-filled.png)
+
 8. Press **Window** to open the window, then **Preflight**. The machine plays a few test notes. Read the lines (section 5).
 
    ![The window after a passed preflight, before the confirm lines are ticked](images/03-preflight-passed.png)
