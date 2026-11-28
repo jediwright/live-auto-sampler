@@ -8,6 +8,8 @@ Version 1.0.0.
 
 ![The Driver after a passed preflight, set for one MC-505 kit](docs/images/05-driver-start-on.png)
 
+*Not affiliated with Ableton or Roland.
+
 ## What you need
 
 - Ableton Live with Max for Live: Live Suite, or Live Standard with the Max for Live add-on. Live 12.4.16 is the only version tested.
