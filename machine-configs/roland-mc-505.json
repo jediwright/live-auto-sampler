@@ -1,0 +1,288 @@
+{
+ "schema_version": "1.0",
+ "maker": "Roland",
+ "model": "MC-505",
+ "status": "verified_on_hardware",
+ "firmware_notes": "",
+ "name_source": "Owner's manual pp. 196-202, OCR + visual proof 2026-11-23; patch names from MC505PTC.pdf (1999)",
+ "rights_notice": "Roland's MC-505 owner's manual forbids sampling its sounds for any purpose other than making your own music. Do not distribute these recordings.",
+ "notes": "Build stage 1 (2026-11-23): rhythm part and rhythm-set banks only. Parts 1-8 (pitched), the preset patch banks (MSB 81, LSB 0-3) and choke groups are not written yet: their channels and groups are unconfirmed (spec 8.3). Stage 3 (2026-11-24): receive_setup says to select Part R on the panel (spec D23: with Part 2 selected, notes on channel 10 played Part 2's patch); level_hints.program is P14 (D22).",
+ "parts": [
+  {
+   "id": "R",
+   "channel": 10,
+   "mode": "kit",
+   "note_range": [
+    33,
+    98
+   ],
+   "silent_notes": [
+    33,
+    34
+   ],
+   "capture_velocity": 100,
+   "gate_ms": 245,
+   "notes": "gate_ms 245 is the working value from the stage 1 tuning run (spec 8.3, D18), confirmed after P5 (2026-11-27). The reference capture used 250 ms; 245 is the nearest timer step at a 512-sample buffer (measured 245.3 ms). 100 ms shortens the held tones."
+  }
+ ],
+ "banks": [
+  {
+   "name": "Preset rhythm sets",
+   "msb": 81,
+   "lsb": 0,
+   "part": "R",
+   "display_format": "P:{nn}",
+   "display_offset": 1,
+   "programs": [
+    {
+     "number": 0,
+     "file_id": "P01",
+     "name": "TR-909"
+    },
+    {
+     "number": 1,
+     "file_id": "P02",
+     "name": "TR-808"
+    },
+    {
+     "number": 2,
+     "file_id": "P03",
+     "name": "TR-606"
+    },
+    {
+     "number": 3,
+     "file_id": "P04",
+     "name": "CR78&Cheaps"
+    },
+    {
+     "number": 4,
+     "file_id": "P05",
+     "name": "Techno 1"
+    },
+    {
+     "number": 5,
+     "file_id": "P06",
+     "name": "Techno 2"
+    },
+    {
+     "number": 6,
+     "file_id": "P07",
+     "name": "Techno 3"
+    },
+    {
+     "number": 7,
+     "file_id": "P08",
+     "name": "Hardcore"
+    },
+    {
+     "number": 8,
+     "file_id": "P09",
+     "name": "Ambient"
+    },
+    {
+     "number": 9,
+     "file_id": "P10",
+     "name": "House 1"
+    },
+    {
+     "number": 10,
+     "file_id": "P11",
+     "name": "House 2"
+    },
+    {
+     "number": 11,
+     "file_id": "P12",
+     "name": "Jungle"
+    },
+    {
+     "number": 12,
+     "file_id": "P13",
+     "name": "Drum'n'Bass1"
+    },
+    {
+     "number": 13,
+     "file_id": "P14",
+     "name": "Drum'n'Bass2"
+    },
+    {
+     "number": 14,
+     "file_id": "P15",
+     "name": "Hip-Hop 1"
+    },
+    {
+     "number": 15,
+     "file_id": "P16",
+     "name": "Hip-Hop 2"
+    },
+    {
+     "number": 16,
+     "file_id": "P17",
+     "name": "Funk"
+    },
+    {
+     "number": 17,
+     "file_id": "P18",
+     "name": "Electro"
+    },
+    {
+     "number": 18,
+     "file_id": "P19",
+     "name": "Jazz"
+    },
+    {
+     "number": 19,
+     "file_id": "P20",
+     "name": "Brush"
+    },
+    {
+     "number": 20,
+     "file_id": "P21",
+     "name": "Disco"
+    },
+    {
+     "number": 21,
+     "file_id": "P22",
+     "name": "Ragga"
+    },
+    {
+     "number": 22,
+     "file_id": "P23",
+     "name": "Rock"
+    },
+    {
+     "number": 23,
+     "file_id": "P24",
+     "name": "Industrial"
+    },
+    {
+     "number": 24,
+     "file_id": "P25",
+     "name": "Ethnic"
+    },
+    {
+     "number": 25,
+     "file_id": "P26",
+     "name": "Reverse"
+    }
+   ]
+  },
+  {
+   "name": "User rhythm sets",
+   "msb": 85,
+   "lsb": 0,
+   "part": "R",
+   "display_format": "U:{nn}",
+   "display_offset": 1,
+   "programs": [
+    {
+     "number": 0,
+     "file_id": "U01"
+    },
+    {
+     "number": 1,
+     "file_id": "U02"
+    },
+    {
+     "number": 2,
+     "file_id": "U03"
+    },
+    {
+     "number": 3,
+     "file_id": "U04"
+    },
+    {
+     "number": 4,
+     "file_id": "U05"
+    },
+    {
+     "number": 5,
+     "file_id": "U06"
+    },
+    {
+     "number": 6,
+     "file_id": "U07"
+    },
+    {
+     "number": 7,
+     "file_id": "U08"
+    },
+    {
+     "number": 8,
+     "file_id": "U09"
+    },
+    {
+     "number": 9,
+     "file_id": "U10"
+    },
+    {
+     "number": 10,
+     "file_id": "U11"
+    },
+    {
+     "number": 11,
+     "file_id": "U12"
+    },
+    {
+     "number": 12,
+     "file_id": "U13"
+    },
+    {
+     "number": 13,
+     "file_id": "U14"
+    },
+    {
+     "number": 14,
+     "file_id": "U15"
+    },
+    {
+     "number": 15,
+     "file_id": "U16"
+    },
+    {
+     "number": 16,
+     "file_id": "U17"
+    },
+    {
+     "number": 17,
+     "file_id": "U18"
+    },
+    {
+     "number": 18,
+     "file_id": "U19"
+    },
+    {
+     "number": 19,
+     "file_id": "U20"
+    }
+   ]
+  }
+ ],
+ "settle_ms": 250,
+ "receive_setup": [
+  "Rx Program Change on for Part R",
+  "Rx Bank Select on for Part R",
+  "Select Part R on the panel"
+ ],
+ "setup_sysex": [],
+ "choke_groups": [],
+ "capture_defaults": {
+  "max_slot_ms": 8000,
+  "preroll_ms": 3,
+  "fade_ms": 5,
+  "tail_threshold_dbfs": -72,
+  "silent_threshold_dbfs": -60,
+  "decay_hold_ms": 300,
+  "decay_threshold_db_above_noise": 26,
+  "notes": "decay_hold_ms 300 and decay_threshold_db_above_noise 26 are the working values from the stage 1 tuning run (spec 8.3), confirmed after P5 (2026-11-27). settle_ms 250 is confirmed after P5 (2026-11-27). Keys not listed here take the schema defaults (tail_pad_ms 50, tail_noise_margin_db 12, start_margin_db 3, earliest_margin_ms 15, late_onset_tolerance_ms 20, clip_dbfs -0.1)."
+ },
+ "capture_conditions": [
+  "EFX off for Part R"
+ ],
+ "level_hints": {
+  "loudest_notes": [
+   85
+  ],
+  "program": "P14",
+  "notes": "Key 85 (Bomb) is the loudest sound of the set, but only in P14, so program names P14 (spec 8.2, D22): B2 and W1 play their notes in that kit, whose check keys are drums with sharp attacks."
+ }
+}

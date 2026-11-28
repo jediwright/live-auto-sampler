@@ -1,0 +1,131 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "machine-config.schema.json",
+  "title": "Live auto-sampler machine config, schema v1 (product spec v0.6, section 8.2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "maker", "model", "status", "parts", "banks"],
+  "properties": {
+    "notes": { "type": "string" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+$" },
+    "maker": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "firmware_notes": { "type": "string", "default": "" },
+    "status": { "enum": ["verified_on_hardware", "from_manual", "typed_in_manual_mode"] },
+    "name_source": { "type": "string" },
+    "rights_notice": { "type": "string", "default": "" },
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "channel", "mode", "note_range"],
+        "properties": {
+          "notes": { "type": "string" },
+          "id": { "type": "string", "minLength": 1 },
+          "channel": { "type": "integer", "minimum": 1, "maximum": 16 },
+          "mode": { "enum": ["kit", "pitched"] },
+          "note_spacing": { "enum": [3, 6, 12] },
+          "note_range": { "type": "array", "items": { "$ref": "#/definitions/note" }, "minItems": 2, "maxItems": 2 },
+          "silent_notes": { "type": "array", "items": { "$ref": "#/definitions/note" }, "default": [] },
+          "pitched_notes": { "type": "array", "items": { "$ref": "#/definitions/note" }, "default": [] },
+          "check_notes": { "type": "array", "items": { "$ref": "#/definitions/note" } },
+          "gate_ms": { "type": "integer", "minimum": 1, "default": 100 },
+          "capture_velocity": { "type": "integer", "minimum": 1, "maximum": 127, "default": 100 }
+        }
+      }
+    },
+    "banks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "msb", "lsb", "part", "programs"],
+        "properties": {
+          "notes": { "type": "string" },
+          "name": { "type": "string", "minLength": 1 },
+          "msb": { "$ref": "#/definitions/bank_byte" },
+          "lsb": { "$ref": "#/definitions/bank_byte" },
+          "part": { "type": "string", "minLength": 1 },
+          "display_format": { "type": "string", "default": "{nn}" },
+          "display_offset": { "type": "integer", "default": 1 },
+          "programs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["number", "file_id"],
+              "properties": {
+                "notes": { "type": "string" },
+                "number": { "type": ["integer", "null"], "minimum": 0, "maximum": 127 },
+                "label": { "type": "string" },
+                "file_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+                "name": { "type": "string", "default": "" },
+                "mode": { "enum": ["kit", "pitched"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "settle_ms": { "type": "integer", "minimum": 0, "default": 2000 },
+    "receive_setup": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "setup_sysex": { "type": "array", "items": { "type": "string", "pattern": "^([0-9A-Fa-f]{2})( [0-9A-Fa-f]{2})*$" }, "default": [] },
+    "choke_groups": {
+      "type": "array",
+      "maxItems": 16,
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["notes"],
+        "properties": {
+          "notes": { "type": "array", "items": { "$ref": "#/definitions/note" } },
+          "banks": { "type": "array", "items": { "type": "string" } },
+          "programs": { "type": "array", "items": { "type": "string" } },
+          "comment": { "type": "string" }
+        }
+      }
+    },
+    "capture_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notes": { "type": "string" },
+        "max_slot_ms": { "type": "integer", "minimum": 1, "default": 8000 },
+        "onset_timeout_ms": { "type": "integer", "minimum": 1 },
+        "preroll_ms": { "type": "integer", "minimum": 0, "default": 3 },
+        "fade_ms": { "type": "integer", "minimum": 0, "default": 5 },
+        "decay_hold_ms": { "type": "integer", "minimum": 1 },
+        "decay_threshold_db_above_noise": { "type": "number", "minimum": 0 },
+        "tail_threshold_dbfs": { "type": "number", "maximum": 0, "default": -72 },
+        "silent_threshold_dbfs": { "type": "number", "maximum": 0, "default": -60 },
+        "tail_pad_ms": { "type": "integer", "minimum": 0, "default": 50 },
+        "tail_noise_margin_db": { "type": "number", "minimum": 0, "default": 12 },
+        "start_margin_db": { "type": "number", "minimum": 0, "default": 3 },
+        "earliest_margin_ms": { "type": "integer", "minimum": 0, "default": 15 },
+        "late_onset_tolerance_ms": { "type": "integer", "minimum": 0, "default": 20 },
+        "clip_dbfs": { "type": "number", "maximum": 0, "default": -0.1 },
+        "long_hold_ms": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "capture_conditions": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "level_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "notes": { "type": "string" },
+        "loudest_notes": { "type": "array", "items": { "$ref": "#/definitions/note" } },
+        "program": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" }
+      }
+    },
+    "reserved_v2": { "type": "object" }
+  },
+  "definitions": {
+    "note": { "type": "integer", "minimum": 0, "maximum": 127 },
+    "bank_byte": { "type": ["integer", "null"], "minimum": 0, "maximum": 127 }
+  }
+}
